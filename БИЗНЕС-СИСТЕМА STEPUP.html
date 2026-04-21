@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>БИЗНЕС-СИСТЕМА STEPUP | Oriflame</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* Основной фон — мятный оттенок, вдохновленный Oriflame */
+            background-color: #B2E4D6;
+            font-family: 'Segoe UI', 'Roboto', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* Карточка-приложение */
+        .app-container {
+            max-width: 550px;
+            width: 100%;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 48px 48px 56px 56px;
+            box-shadow: 0 25px 45px rgba(0, 0, 0, 0.15), 0 0 0 1px rgba(255,255,255,0.6);
+            overflow: hidden;
+            transition: transform 0.2s ease;
+        }
+
+        /* Шапка с названием — светло-бирюзовый фон */
+        .brand-header {
+            background: #7FCDC5;
+            padding: 20px 24px 18px 24px;
+            text-align: center;
+        }
+
+        /* Заголовок: темно-бирюзовый цвет, размер чуть меньше */
+        .brand-header h1 {
+            font-size: 1.9rem;
+            letter-spacing: -0.3px;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: #0D4E47;
+            text-shadow: 0 1px 1px rgba(255, 255, 255, 0.3);
+            word-break: keep-all;
+        }
+
+        .brand-header .sub {
+            font-size: 0.8rem;
+            opacity: 0.9;
+            margin-top: 6px;
+            font-weight: 600;
+            color: #16675E;
+        }
+
+        /* область видео */
+        .video-section {
+            padding: 20px 20px 12px 20px;
+            background: #fefef7;
+        }
+
+        /* Адаптивный контейнер для iframe — 16:9, как у любого современного видео */
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            background: #000;
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+            aspect-ratio: 16 / 9;
+        }
+
+        /* iframe растягивается на весь контейнер */
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        .video-caption {
+            text-align: center;
+            font-size: 0.75rem;
+            color: #2F5C53;
+            margin-top: 12px;
+            font-weight: 500;
+            background: #E0F2ED;
+            display: inline-block;
+            width: auto;
+            padding: 4px 16px;
+            border-radius: 40px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Кнопка СТАРТ — фон светло-бирюзовый, текст темно-бирюзовый, чуть меньше */
+        .cta-section {
+            padding: 16px 28px 32px 28px;
+            background: #ffffffdd;
+            text-align: center;
+        }
+
+        .stepup-button {
+            display: inline-block;
+            background: #7FCDC5;
+            border: none;
+            padding: 16px 24px;
+            font-size: 1.6rem;
+            font-weight: 800;
+            font-family: inherit;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: #0D4E47;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+            width: 100%;
+            max-width: 300px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .stepup-button:hover {
+            background: #6BBBB2;
+            transform: scale(1.02);
+            box-shadow: 0 18px 28px rgba(0, 0, 0, 0.2);
+            color: #FFFFFF;
+        }
+
+        .stepup-button:active {
+            transform: scale(0.98);
+        }
+
+        .stepup-button::before {
+            content: "▶";
+            font-size: 1.3rem;
+            transition: transform 0.2s;
+            color: #0D4E47;
+        }
+        .stepup-button:hover::before {
+            color: white;
+        }
+
+        .footer-note {
+            background: #C8E6DE;
+            padding: 14px 20px;
+            text-align: center;
+            font-size: 0.7rem;
+            color: #235B4F;
+            font-weight: 500;
+            border-top: 1px solid #AFD5CB;
+        }
+
+        .footer-note a {
+            color: #1E5A4E;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        @media (max-width: 500px) {
+            .app-container {
+                border-radius: 36px 36px 44px 44px;
+            }
+            .brand-header h1 {
+                font-size: 1.6rem;
+            }
+            .stepup-button {
+                font-size: 1.4rem;
+                padding: 14px 20px;
+                max-width: 270px;
+            }
+            .stepup-button::before {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <div class="brand-header">
+        <h1>БИЗНЕС-СИСТЕМА<br>STEPUP</h1>
+        <div class="sub">⚡ ваша точка роста | Oriflame партнёрство</div>
+    </div>
+
+    <div class="video-section">
+        <div class="video-wrapper">
+            <!-- Вставляем готовый embed-код видео VK с корректными параметрами -->
+            <iframe 
+                src="https://vkvideo.ru/video_ext.php?oid=-105223674&id=456239112&hash=f82223bcd12f5bec&hd=4" 
+                width="1920" 
+                height="1080" 
+                allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;" 
+                frameborder="0" 
+                allowfullscreen>
+            </iframe>
+        </div>
+        <div class="video-caption">
+            🎬 StepUp БИЗНЕС-СИСТЕМА • Официальное видео
+        </div>
+    </div>
+
+    <div class="cta-section">
+        <a href="https://oriflame.ru/beauty-benefits?code=blog.tais" 
+           target="_blank" 
+           rel="noopener noreferrer"
+           class="stepup-button">
+            СТАРТ в STEPUP
+        </a>
+        <div style="font-size: 0.7rem; margin-top: 14px; color: #2B6B5E;">
+            ✨ Начни карьеру с Oriflame | Преимущества красоты
+        </div>
+    </div>
+
+    <div class="footer-note">
+        <!-- Убрали фразу "Мятный стиль Oriflame" по вашему запросу -->
+        Система развития бизнеса • <span style="white-space: nowrap;">БИЗНЕС-СИСТЕМА STEPUP</span><br>
+        <a href="https://oriflame.ru" target="_blank" rel="noopener">oriflame.ru</a> — твой путь к успеху
+    </div>
+</div>
+
+<!-- Плавное появление приложения и небольшая проверка на загрузку iframe -->
+<script>
+    (function() {
+        console.log("🚀 БИЗНЕС-СИСТЕМА STEPUP загружена | Используется прямой embed-код VK Video | Текст в футере исправлен");
+        
+        // Анимация появления
+        const container = document.querySelector('.app-container');
+        if (container) {
+            container.style.opacity = '0';
+            container.style.transform = 'translateY(12px)';
+            setTimeout(() => {
+                container.style.transition = 'opacity 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1), transform 0.4s ease';
+                container.style.opacity = '1';
+                container.style.transform = 'translateY(0)';
+            }, 40);
+        }
+
+        // Небольшой fallback: если iframe не загрузился (ошибка сети), показываем ссылку
+        const videoIframe = document.querySelector('.video-wrapper iframe');
+        if (videoIframe) {
+            videoIframe.addEventListener('error', () => {
+                console.warn("Не удалось загрузить видео через iframe.");
+                // Создаем ссылку-запасной вариант прямо под видео
+                if (!document.querySelector('.fallback-link-added')) {
+                    const fallbackLink = document.createElement('div');
+                    fallbackLink.style.marginTop = '12px';
+                    fallbackLink.style.textAlign = 'center';
+                    fallbackLink.innerHTML = '<a href="https://vkvideo.ru/video-105223674_456239112" target="_blank" style="color:#0D4E47; background:#E0F2ED; padding:6px 12px; border-radius:60px; text-decoration:none; font-size:0.75rem;">📱 Смотреть видео на VK Video (если плеер не загрузился)</a>';
+                    const caption = document.querySelector('.video-caption');
+                    if (caption) {
+                        fallbackLink.classList.add('fallback-link-added');
+                        caption.insertAdjacentElement('afterend', fallbackLink);
+                    }
+                }
+            });
+        }
+    })();
+</script>
+</body>
+</html>
